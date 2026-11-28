@@ -2,6 +2,7 @@ package ru.sokolovromann.myshopping.core.ui.component
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.ScrollableDefaults
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -20,25 +22,247 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
+import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.material3.windowsizeclass.WindowHeightSizeClass
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ru.sokolovromann.myshopping.core.ui.utils.getWindowSize
+import sh.calvin.reorderable.ReorderableItem
+import sh.calvin.reorderable.rememberReorderableLazyStaggeredGridState
+
+@Composable
+fun <T> ReorderableVerticalGrid(
+    columns: StaggeredGridCells,
+    items: List<T>,
+    key: (T) -> Any,
+    onOrderChanged: (List<T>) -> Unit,
+    modifier: Modifier = Modifier,
+    onItemClick: (T) -> Unit = {},
+    onItemLongClick: (T) -> Unit = {},
+    onItemMoving: (T) -> Unit = {},
+    span: ((T) -> StaggeredGridItemSpan)? = null,
+    isDraggable: (T) -> Boolean = { true },
+    contentPadding: PaddingValues = PaddingValues(16.dp),
+    itemPadding: Dp = 12.dp,
+    itemContent: @Composable (item: T, isDragging: Boolean, itemModifier: Modifier) -> Unit
+) {
+    var localItems by remember(items) { mutableStateOf(items) }
+    val gridState = rememberLazyStaggeredGridState()
+    val haptic = LocalHapticFeedback.current
+
+    val reorderableState = rememberReorderableLazyStaggeredGridState(gridState) { from, to ->
+        if (!isDraggable(localItems[to.index])) return@rememberReorderableLazyStaggeredGridState
+
+        onItemMoving(localItems[from.index])
+        localItems = localItems.toMutableList().apply {
+            add(to.index, removeAt(from.index))
+        }
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+    }
+
+    LazyVerticalStaggeredGrid(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(modifier),
+        columns = columns,
+        state = gridState,
+        contentPadding = contentPadding,
+        verticalItemSpacing = itemPadding,
+        horizontalArrangement = Arrangement.spacedBy(itemPadding)
+    ) {
+        items(
+            items = localItems,
+            key = key,
+            span = span
+        ) { item ->
+            if (isDraggable(item)) {
+                ReorderableItem(
+                    state = reorderableState,
+                    key = key(item)
+                ) { isDragging ->
+                    val itemModifier = Modifier
+                        .clickable(
+                            onClick = { onItemClick(item) }
+                        )
+                        .longPressDraggableHandle(
+                            onDragStarted = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onItemLongClick(item)
+                            },
+                            onDragStopped = {
+                                if (localItems != items) {
+                                    onOrderChanged(localItems)
+                                }
+                            }
+                        )
+                    itemContent(item, isDragging, itemModifier)
+                }
+            } else {
+                itemContent(item, false, Modifier)
+            }
+        }
+    }
+}
+
+@Composable
+fun GridHeader(
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 4.dp)
+            .then(modifier),
+        text = text,
+        style = MaterialTheme.typography.titleLarge
+    )
+}
+
+@Composable
+fun GridItem(
+    modifier: Modifier,
+    content: @Composable () -> Unit
+) {
+    GridCardImpl(
+        modifier = modifier,
+        shape = RectangleShape,
+        border = null,
+        content = content
+    )
+}
+
+@Composable
+fun SelectableGridItem(
+    modifier: Modifier,
+    isSelected: Boolean,
+    content: @Composable () -> Unit
+) {
+    val shape = RectangleShape
+    val color by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surface
+        },
+        label = "CardBackgroundAnimation"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        },
+        label = "ContentColorAnimation"
+    )
+    val tonalElevation = if (isSelected) 0.dp else 1.dp
+    GridCardImpl(
+        modifier = modifier,
+        shape = shape,
+        color = color,
+        contentColor = contentColor,
+        tonalElevation = tonalElevation,
+        border = null,
+        content = content
+    )
+}
+
+@Composable
+fun GridCard(
+    modifier: Modifier,
+    content: @Composable () -> Unit
+) {
+    GridCardImpl(
+        modifier = modifier,
+        content = content
+    )
+}
+
+@Composable
+fun SelectableGridCard(
+    modifier: Modifier,
+    isSelected: Boolean,
+    content: @Composable () -> Unit
+) {
+    val shape = MaterialTheme.shapes.medium
+    val color by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surface
+        },
+        label = "CardBackgroundAnimation"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        },
+        label = "ContentColorAnimation"
+    )
+    val tonalElevation = if (isSelected) 0.dp else 1.dp
+    val border = if (isSelected) {
+        BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    }
+    GridCardImpl(
+        modifier = modifier,
+        shape = shape,
+        color = color,
+        contentColor = contentColor,
+        tonalElevation = tonalElevation,
+        border = border,
+        content = content
+    )
+}
+
+@Composable
+private fun GridCardImpl(
+    modifier: Modifier,
+    shape: Shape = MaterialTheme.shapes.medium,
+    color: Color = MaterialTheme.colorScheme.surface,
+    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    tonalElevation: Dp = 1.dp,
+    border: BorderStroke? = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    content: @Composable () -> Unit
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .then(modifier),
+        shape = shape,
+        color = color,
+        contentColor = contentColor,
+        tonalElevation = tonalElevation,
+        border = border,
+        content = content
+    )
+}
 
 @Composable
 fun SimpleVerticalGrid(
