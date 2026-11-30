@@ -59,8 +59,8 @@ fun <T> ReorderableVerticalGrid(
     key: (T) -> Any,
     onOrderChanged: (List<T>) -> Unit,
     modifier: Modifier = Modifier,
-    onItemClick: (T) -> Unit = {},
-    onItemLongClick: (T) -> Unit = {},
+    onItemClick: ((T) -> Unit)? = null,
+    onItemLongClick: ((T) -> Unit)? = null,
     onItemMoving: (T) -> Unit = {},
     span: ((T) -> StaggeredGridItemSpan)? = null,
     isDraggable: (T) -> Boolean = { true },
@@ -102,14 +102,14 @@ fun <T> ReorderableVerticalGrid(
                     state = reorderableState,
                     key = key(item)
                 ) { isDragging ->
-                    val itemModifier = Modifier
-                        .clickable(
-                            onClick = { onItemClick(item) }
-                        )
+                    val clickableModifier = if (onItemClick != null) {
+                        Modifier.clickable(onClick = { onItemClick(item) })
+                    } else { Modifier }
+                    val itemModifier = clickableModifier
                         .longPressDraggableHandle(
                             onDragStarted = {
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onItemLongClick(item)
+                                onItemLongClick?.let { it(item) }
                             },
                             onDragStopped = {
                                 if (localItems != items) {
@@ -120,7 +120,16 @@ fun <T> ReorderableVerticalGrid(
                     itemContent(item, isDragging, itemModifier)
                 }
             } else {
-                itemContent(item, false, Modifier)
+                val onLongClick = if (onItemLongClick != null) {
+                    { onItemLongClick(item) }
+                } else null
+                val itemModifier = if (onItemClick != null) {
+                    Modifier.combinedClickable(
+                        onClick = { onItemClick(item) },
+                        onLongClick = onLongClick
+                    )
+                } else { Modifier }
+                itemContent(item, false, itemModifier)
             }
         }
     }
