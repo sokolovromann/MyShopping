@@ -1,27 +1,37 @@
 package ru.sokolovromann.myshopping.feature.dictionary.ui.component
 
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import ru.sokolovromann.myshopping.core.domain.model.UID
-import ru.sokolovromann.myshopping.core.ui.component.BottomGridSpacer
-import ru.sokolovromann.myshopping.core.ui.component.GridSelectableItem
 import ru.sokolovromann.myshopping.core.ui.component.LoadingContent
 import ru.sokolovromann.myshopping.core.ui.component.NotFoundContent
-import ru.sokolovromann.myshopping.core.ui.component.SimpleVerticalGrid
+import ru.sokolovromann.myshopping.core.ui.component.ReorderableVerticalGrid
+import ru.sokolovromann.myshopping.core.ui.component.SelectableGridCard
+import ru.sokolovromann.myshopping.core.ui.component.SelectableGridItem
 import ru.sokolovromann.myshopping.core.ui.model.UiText
 import ru.sokolovromann.myshopping.feature.dictionary.R
 import ru.sokolovromann.myshopping.feature.dictionary.ui.model.SuggestionsState
+import ru.sokolovromann.myshopping.feature.dictionary.ui.model.UiSuggestion
 
 @Composable
 fun SuggestionsContent(
     onItemClick: (UID) -> Unit,
     onItemLongClick: (UID) -> Unit,
+    onItemMoving: (UID) -> Unit,
     suggestionsState: SuggestionsState
 ) {
     if (suggestionsState.isProgress) {
@@ -32,43 +42,68 @@ fun SuggestionsContent(
                 text = UiText.FromResources(R.string.dictionary_text_suggestions_not_found)
             )
         } else {
-            SimpleVerticalGrid(
-                modifier = Modifier.fillMaxSize(),
-                cells = suggestionsState.cells
-            ) {
-                items(suggestionsState.suggestions, key = { it.uid.value }) { item ->
-                    val isSelected = suggestionsState.selected.contains(item.uid)
-                    GridSelectableItem(
+            var isMovingUid: UID? by rememberSaveable { mutableStateOf(null) }
+            val contentPadding = if (suggestionsState.cells > 1) 16.dp else 0.dp
+            val itemPadding = if (suggestionsState.cells > 1) 12.dp else 0.dp
+            ReorderableVerticalGrid(
+                columns = StaggeredGridCells.Fixed(suggestionsState.cells),
+                items = suggestionsState.suggestions,
+                key = { it.uid.value },
+                onOrderChanged = { isMovingUid = null },
+                onItemClick = { onItemClick(it.uid) },
+                onItemLongClick = { onItemLongClick(it.uid) },
+                onItemMoving = {
+                    onItemMoving(it.uid)
+                    isMovingUid = it.uid
+                },
+                isDraggable = { false },
+                contentPadding = PaddingValues(contentPadding),
+                itemPadding = itemPadding
+            ) { item, _, itemModifier ->
+                val isSelected = suggestionsState.selected
+                    .contains(item.uid) || isMovingUid == item.uid
+                if (suggestionsState.cells > 1) {
+                    SelectableGridCard(
+                        modifier = itemModifier,
                         isSelected = isSelected,
-                        title = { Text(item.name.asCompose()) },
-                        body = {
-                            if (item.fabrics.isEmpty()) {
-                                Text(stringResource(R.string.suggestions_items_no_details))
-                            } else {
-                                item.fabrics.forEach { BodyText(it.key, it.value) }
-                            }
-                        },
-                        onClick = { onItemClick(item.uid) },
-                        onLongClick = { onItemLongClick(item.uid) }
+                        content = { SuggestionItemContent(item) }
+                    )
+                } else {
+                    SelectableGridItem(
+                        modifier = itemModifier,
+                        isSelected = isSelected,
+                        content = { SuggestionItemContent(item) }
                     )
                 }
-                item { BottomGridSpacer() }
             }
         }
     }
 }
 
 @Composable
-private fun BodyText(key: UiText, value: String) {
-    Row {
+private fun SuggestionItemContent(
+    item: UiSuggestion
+) {
+    Column(modifier = Modifier.padding(16.dp)) {
         Text(
-            text = key.asCompose(),
-            maxLines = 1
+            text = item.name.asCompose(),
+            style = MaterialTheme.typography.titleMedium
         )
-        Text(
-            text = value,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Spacer(Modifier.size(4.dp))
+        if (item.fabrics.isEmpty()) {
+            Text(
+                text = stringResource(R.string.suggestions_items_no_details),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        } else {
+            item.fabrics.forEach {
+                Text(
+                    text = "${it.key.asCompose()}${it.value}",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
     }
 }

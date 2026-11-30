@@ -6,6 +6,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import ru.sokolovromann.myshopping.core.domain.model.SortSuggestions
+import ru.sokolovromann.myshopping.core.domain.model.SuggestionsView
 import ru.sokolovromann.myshopping.core.domain.model.UID
 import ru.sokolovromann.myshopping.core.ui.component.NavigationDrawer
 import ru.sokolovromann.myshopping.core.ui.component.SimpleScaffold
@@ -21,10 +23,12 @@ fun SuggestionsScreen(suggestionsViewModel: SuggestionsViewModel = hiltViewModel
     SuggestionsScreenImpl(
         onNavigationItemSelected = { suggestionsViewModel.onNavigationItemSelected(it) },
         onBackClick = { suggestionsViewModel.onBackClick() },
+        onSortSuggestionsSelected = { suggestionsViewModel.onSortSuggestionsSelected(it) },
+        onSuggestionsViewSelected = { suggestionsViewModel.onSuggestionsViewSelected(it) },
         onAddSuggestionClick = { suggestionsViewModel.onAddSuggestionClick() },
-        onEditSuggestionClick = { suggestionsViewModel.onEditSuggestionClick() },
         onDeleteSuggestionsClick = { suggestionsViewModel.onDeleteSuggestionsClick() },
         onSelectAllSuggestionsClick = { suggestionsViewModel.onSelectAllSuggestionsClick() },
+        onDeselectAllSuggestionsClick = { suggestionsViewModel.onDeselectAllSuggestionsClick() },
         onSuggestionItemClick = { suggestionsViewModel.onSuggestionItemClick(it) },
         onSuggestionItemLongClick = { suggestionsViewModel.onSuggestionItemLongClick(it) },
         suggestionsState = suggestionsState
@@ -35,10 +39,12 @@ fun SuggestionsScreen(suggestionsViewModel: SuggestionsViewModel = hiltViewModel
 fun SuggestionsScreenImpl(
     onNavigationItemSelected: (NavigationItem) -> Unit,
     onBackClick: () -> Unit,
+    onSortSuggestionsSelected: (SortSuggestions) -> Unit,
+    onSuggestionsViewSelected: (SuggestionsView) -> Unit,
     onAddSuggestionClick: () -> Unit,
-    onEditSuggestionClick: () -> Unit,
     onDeleteSuggestionsClick: () -> Unit,
     onSelectAllSuggestionsClick: () -> Unit,
+    onDeselectAllSuggestionsClick: () -> Unit,
     onSuggestionItemClick: (UID) -> Unit,
     onSuggestionItemLongClick: (UID) -> Unit,
     suggestionsState: SuggestionsState
@@ -61,11 +67,19 @@ fun SuggestionsScreenImpl(
             topBar = {
                 SuggestionsTopAppBar(
                     onNavigationIconClick = { openDrawer() },
-                    onEditSuggestionClick = onEditSuggestionClick,
                     onDeleteSuggestionsClick = onDeleteSuggestionsClick,
                     onSelectAllSuggestionsClick = onSelectAllSuggestionsClick,
-                    onDeselectAllSuggestionsClick = onBackClick,
+                    onDeselectAllSuggestionsClick = onDeselectAllSuggestionsClick,
                     itemsSelected = suggestionsState.selected
+                )
+            },
+            bottomBar = {
+                SuggestionsBottomAppBar(
+                    sortSuggestions = suggestionsState.sort,
+                    onSortSuggestionsSelected = onSortSuggestionsSelected,
+                    suggestionsView = suggestionsState.view,
+                    onSuggestionsViewSelected = onSuggestionsViewSelected,
+                    onAddSuggestionClick = onAddSuggestionClick
                 )
             },
             onBackClick = {
@@ -75,13 +89,11 @@ fun SuggestionsScreenImpl(
                     onBackClick()
                 }
             },
-            floatingActionButton = {
-                SuggestionsFab { onAddSuggestionClick() }
-            },
             content = {
                 SuggestionsContent(
                     onItemClick = onSuggestionItemClick,
                     onItemLongClick = onSuggestionItemLongClick,
+                    onItemMoving = { onDeselectAllSuggestionsClick() },
                     suggestionsState = suggestionsState
                 )
             }

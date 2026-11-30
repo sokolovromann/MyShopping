@@ -2,4 +2,9 @@
 <resources>
     <string name="dictionary_text_suggestions_not_found">У вас нет подсказок</string>
     <string name="suggestions_items_no_details">Нет данных</string>
+    <string name="suggestions_text_sort">Сортировать</string>
+    <string name="suggestions_text_sort_by_name">Название</string>
+    <string name="suggestions_text_sort_by_popularity">Популярность</string>
+    <string name="suggestions_text_sort_by_ascending">По возрастанию</string>
+    <string name="suggestions_text_sort_by_descending">По убыванию</string>
 </resources>

@@ -2,4 +2,9 @@
 <resources>
     <string name="dictionary_text_suggestions_not_found">You have no suggestions</string>
     <string name="suggestions_items_no_details">No data</string>
+    <string name="suggestions_text_sort">Sort</string>
+    <string name="suggestions_text_sort_by_name">Name</string>
+    <string name="suggestions_text_sort_by_popularity">Popularity</string>
+    <string name="suggestions_text_sort_by_ascending">By ascending</string>
+    <string name="suggestions_text_sort_by_descending">By descending</string>
 </resources>

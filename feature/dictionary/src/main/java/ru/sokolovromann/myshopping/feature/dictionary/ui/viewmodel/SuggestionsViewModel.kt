@@ -7,13 +7,17 @@ import jakarta.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sokolovromann.myshopping.core.domain.di.MainDispatcher
 import ru.sokolovromann.myshopping.core.domain.model.FabricDirectory
+import ru.sokolovromann.myshopping.core.domain.model.SortSuggestions
+import ru.sokolovromann.myshopping.core.domain.model.SuggestionsView
 import ru.sokolovromann.myshopping.core.domain.model.UID
 import ru.sokolovromann.myshopping.core.domain.repository.FabricsRepository
+import ru.sokolovromann.myshopping.core.domain.repository.SuggestionsPreferencesRepository
 import ru.sokolovromann.myshopping.core.domain.repository.SuggestionsRepository
 import ru.sokolovromann.myshopping.core.navigation.Navigator
 import ru.sokolovromann.myshopping.core.navigation.Screen
@@ -25,6 +29,7 @@ import ru.sokolovromann.myshopping.feature.dictionary.ui.model.SuggestionsState
 @HiltViewModel
 class SuggestionsViewModel @Inject constructor(
     private val suggestionsRepository: SuggestionsRepository,
+    private val suggestionsPreferencesRepository: SuggestionsPreferencesRepository,
     private val fabricsRepository: FabricsRepository,
     private val observeDictionaryUseCase: ObserveDictionaryUseCase,
     private val stateMapper: SuggestionsStateMapper,
@@ -51,16 +56,15 @@ class SuggestionsViewModel @Inject constructor(
         if (_suggestionsState.value.selected.isEmpty()) {
             navigator.navigateBack()
         } else {
-            val newState = _suggestionsState.value.copy(
-                selected = emptySet()
-            )
-            _suggestionsState.tryEmit(newState)
+            onDeselectAllSuggestionsClick()
         }
     }
 
     fun onSuggestionItemClick(uid: UID) {
         val oldState = _suggestionsState.value
-        if (oldState.selected.isNotEmpty()) {
+        if (oldState.selected.isEmpty()) {
+            navigator.navigateTo(Screen.AddEditSuggestion(uid.value))
+        } else {
             val newItemSelected = oldState.selected.toMutableSet().apply {
                 if (contains(uid)) remove(uid) else add(uid)
             }
@@ -78,24 +82,29 @@ class SuggestionsViewModel @Inject constructor(
         } else { onSuggestionItemClick(uid) }
     }
 
+    fun onSortSuggestionsSelected(sort: SortSuggestions) = viewModelScope.launch {
+        val preferences = suggestionsPreferencesRepository
+            .observeSuggestionsPreferences()
+            .first()
+            .copy(sort = sort)
+        suggestionsPreferencesRepository.updateSuggestionsPreferences(preferences)
+    }
+
+    fun onSuggestionsViewSelected(view: SuggestionsView) = viewModelScope.launch {
+        val preferences = suggestionsPreferencesRepository
+            .observeSuggestionsPreferences()
+            .first()
+            .copy(view = view)
+        suggestionsPreferencesRepository.updateSuggestionsPreferences(preferences)
+    }
+
     fun onAddSuggestionClick() {
         navigator.navigateTo(Screen.AddEditSuggestion())
     }
 
-    fun onEditSuggestionClick() {
-        val uid = _suggestionsState.value.selected.first()
-
-        val newState = _suggestionsState.value.copy(selected = emptySet())
-        _suggestionsState.tryEmit(newState)
-
-        navigator.navigateTo(Screen.AddEditSuggestion(uid.value))
-    }
-
     fun onDeleteSuggestionsClick() = viewModelScope.launch {
         val uids = _suggestionsState.value.selected
-
-        val newState = _suggestionsState.value.copy(selected = emptySet())
-        _suggestionsState.tryEmit(newState)
+        onDeselectAllSuggestionsClick()
 
         suggestionsRepository.deleteSuggestions(uids)
         uids.forEach {
@@ -109,6 +118,11 @@ class SuggestionsViewModel @Inject constructor(
         val newState = oldState.copy(
             selected = stateMapper.toUids(oldState.suggestions)
         )
+        _suggestionsState.tryEmit(newState)
+    }
+
+    fun onDeselectAllSuggestionsClick() {
+        val newState = _suggestionsState.value.copy(selected = emptySet())
         _suggestionsState.tryEmit(newState)
     }
 
