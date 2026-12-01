@@ -58,7 +58,7 @@ fun AddEditSuggestionContent(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(all = 8.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         NameTextField(
             onChange = onSuggestionNameChange,
@@ -132,15 +132,16 @@ private fun FabricsSurface(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(top = 4.dp, bottom = 8.dp),
         shape = MaterialTheme.shapes.medium,
-        tonalElevation = 1.dp,
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(all = 16.dp),
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.Center
         ) {
@@ -150,8 +151,6 @@ private fun FabricsSurface(
                 modifier = Modifier
                     .fillMaxWidth()
                     .horizontalScroll(scrollState),
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically,
                 content = {
                     fabrics.forEach { fabric ->
                         FabricInputChip(onDeleteClick, fabric)
@@ -184,8 +183,9 @@ private fun FabricInputChip(
             }
         },
         colors = InputChipDefaults.inputChipColors(
-            containerColor = MaterialTheme.colorScheme.background,
-            disabledContainerColor = MaterialTheme.colorScheme.background.copy(alpha = 0.5f)
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            labelColor = MaterialTheme.colorScheme.onSurface,
+            trailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     )
     Spacer(Modifier.size(4.dp))
