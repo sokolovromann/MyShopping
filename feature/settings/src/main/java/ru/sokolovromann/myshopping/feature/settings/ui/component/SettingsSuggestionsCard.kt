@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import ru.sokolovromann.myshopping.core.domain.model.SuggestionAddingMode
 import ru.sokolovromann.myshopping.core.ui.component.DropdownMenuSelectableItem
@@ -18,10 +19,11 @@ import ru.sokolovromann.myshopping.feature.settings.ui.model.UiSuggestionsPrefer
 
 @Composable
 fun SettingsSuggestionsCard(
+    modifier: Modifier,
     onAction: (SuggestionsSettingsAction) -> Unit,
     preferences: UiSuggestionsPreferences
 ) {
-    SettingsCard(stringResource(R.string.settings_text_suggestions)) {
+    SettingsCard(modifier, stringResource(R.string.settings_text_suggestions)) {
         AddingModeItem(preferences.addingMode) {
             val action = SuggestionsSettingsAction.OnAddingModeSelected(it)
             onAction(action)

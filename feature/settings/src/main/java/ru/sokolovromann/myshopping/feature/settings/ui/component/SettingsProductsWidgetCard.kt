@@ -13,10 +13,11 @@ import ru.sokolovromann.myshopping.feature.settings.ui.model.UiProductsWidgetPre
 
 @Composable
 fun SettingsProductsWidgetCard(
+    modifier: Modifier,
     onAction: (ProductsWidgetSettingsAction) -> Unit,
     preferences: UiProductsWidgetPreferences
 ) {
-    SettingsCard(stringResource(R.string.settings_text_products_widget)) {
+    SettingsCard(modifier, stringResource(R.string.settings_text_products_widget)) {
         ThemeItem(preferences.theme) {
             val action = ProductsWidgetSettingsAction.OnThemeSelected(it)
             onAction(action)

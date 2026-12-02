@@ -33,10 +33,11 @@ import ru.sokolovromann.myshopping.feature.settings.ui.model.UiPreference
 
 @Composable
 fun SettingsGeneralCard(
+    modifier: Modifier,
     onAction: (GeneralSettingsAction) -> Unit,
     preferences: UiGeneralPreferences
 ) {
-    SettingsCard(stringResource(R.string.settings_text_general)) {
+    SettingsCard(modifier, stringResource(R.string.settings_text_general)) {
         ThemeItem(preferences.theme) {
             val action = GeneralSettingsAction.OnThemeSelected(it)
             onAction(action)

@@ -30,10 +30,11 @@ import ru.sokolovromann.myshopping.feature.settings.ui.model.UiPreference
 
 @Composable
 fun SettingsAddEditProductCard(
+    modifier: Modifier,
     onAction: (AddEditProductSettingsAction) -> Unit,
     preferences: UiAddEditProductPreferences
 ) {
-    SettingsCard(stringResource(R.string.settings_text_add_edit_product)) {
+    SettingsCard(modifier, stringResource(R.string.settings_text_add_edit_product)) {
         AfterTappingEnterItem(preferences.afterTappingEnter) {
             val action = AddEditProductSettingsAction.OnAfterTappingEnterSelected(it)
             onAction(action)

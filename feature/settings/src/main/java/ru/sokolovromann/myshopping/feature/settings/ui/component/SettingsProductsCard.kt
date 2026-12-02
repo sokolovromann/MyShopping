@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import ru.sokolovromann.myshopping.core.domain.model.AfterCompletingProduct
 import ru.sokolovromann.myshopping.core.domain.model.GroupProductsByStatus
@@ -23,10 +24,11 @@ import ru.sokolovromann.myshopping.feature.settings.ui.model.UiProductsPreferenc
 
 @Composable
 fun SettingsProductsCard(
+    modifier: Modifier,
     onAction: (ProductsSettingsAction) -> Unit,
     preferences: UiProductsPreferences
 ) {
-    SettingsCard(stringResource(R.string.settings_text_products)) {
+    SettingsCard(modifier, stringResource(R.string.settings_text_products)) {
         AddingModeItem(preferences.addingMode) {
             val action = ProductsSettingsAction.OnAddingModeSelected(it)
             onAction(action)

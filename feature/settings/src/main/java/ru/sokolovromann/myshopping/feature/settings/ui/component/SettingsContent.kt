@@ -1,9 +1,10 @@
 package ru.sokolovromann.myshopping.feature.settings.ui.component
 
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.runtime.Composable
-import ru.sokolovromann.myshopping.core.ui.component.BottomGridSpacer
+import androidx.compose.ui.unit.dp
 import ru.sokolovromann.myshopping.core.ui.component.LoadingContent
-import ru.sokolovromann.myshopping.core.ui.component.SimpleVerticalGrid
+import ru.sokolovromann.myshopping.core.ui.component.ReorderableVerticalGrid
 import ru.sokolovromann.myshopping.feature.settings.ui.action.AddEditProductSettingsAction
 import ru.sokolovromann.myshopping.feature.settings.ui.action.BackupSettingsAction
 import ru.sokolovromann.myshopping.feature.settings.ui.action.CartsSettingsAction
@@ -12,6 +13,7 @@ import ru.sokolovromann.myshopping.feature.settings.ui.action.ProductsSettingsAc
 import ru.sokolovromann.myshopping.feature.settings.ui.action.ProductsWidgetSettingsAction
 import ru.sokolovromann.myshopping.feature.settings.ui.action.SuggestionsSettingsAction
 import ru.sokolovromann.myshopping.feature.settings.ui.model.SettingsState
+import ru.sokolovromann.myshopping.feature.settings.ui.model.UiUserPreferences
 
 @Composable
 fun SettingsContent(
@@ -27,50 +29,50 @@ fun SettingsContent(
     if (settingsState.isProgress) {
         LoadingContent()
     } else {
-        SimpleVerticalGrid {
-            item {
-                SettingsGeneralCard(
+        ReorderableVerticalGrid(
+            columns = StaggeredGridCells.Adaptive(320.dp),
+            items = settingsState.userPreferences,
+            key = { it.key },
+            onOrderChanged = {},
+            isDraggable = { false }
+        ) { item, _, itemModifier ->
+            when (item) {
+                is UiUserPreferences.General -> SettingsGeneralCard(
+                    modifier = itemModifier,
                     onAction = onGeneralSettingsAction,
-                    preferences = settingsState.generalPreferences
+                    preferences = item.preferences
                 )
-            }
-            item {
-                SettingsCartsCard(
+                is UiUserPreferences.Carts -> SettingsCartsCard(
+                    modifier = itemModifier,
                     onAction = onCartsSettingsAction,
-                    preferences = settingsState.cartsPreferences
+                    preferences = item.preferences
                 )
-            }
-            item {
-                SettingsProductsCard(
+                is UiUserPreferences.Products -> SettingsProductsCard(
+                    modifier = itemModifier,
                     onAction = onProductsSettingsAction,
-                    preferences = settingsState.productPreferences
+                    preferences = item.preferences
                 )
-            }
-            item {
-                SettingsAddEditProductCard(
+                is UiUserPreferences.AddEditProduct -> SettingsAddEditProductCard(
+                    modifier = itemModifier,
                     onAction = onAddEditProductSettingsAction,
-                    preferences = settingsState.addEditProductPreferences
+                    preferences = item.preferences
                 )
-            }
-            item {
-                SettingsSuggestionsCard(
+                is UiUserPreferences.Suggestions -> SettingsSuggestionsCard(
+                    modifier = itemModifier,
                     onAction = onSuggestionsSettingsAction,
-                    preferences = settingsState.suggestionsPreferences
+                    preferences = item.preferences
                 )
-            }
-            item {
-                SettingsProductsWidgetCard(
+                is UiUserPreferences.ProductsWidget -> SettingsProductsWidgetCard(
+                    modifier = itemModifier,
                     onAction = onProductsWidgetSettingsAction,
-                    preferences = settingsState.productsWidgetPreferences
+                    preferences = item.preferences
                 )
-            }
-            item {
-                SettingsBackupCard(
+                is UiUserPreferences.Backup -> SettingsBackupCard(
+                    modifier = itemModifier,
                     onAction = onBackupSettingsAction,
-                    preferences = settingsState.backupPreferences
+                    preferences = item.preferences
                 )
             }
-            item { BottomGridSpacer() }
         }
     }
 }

@@ -3,6 +3,7 @@ package ru.sokolovromann.myshopping.feature.settings.ui.mapper
 import jakarta.inject.Inject
 import ru.sokolovromann.myshopping.feature.settings.domain.model.UserPreferences
 import ru.sokolovromann.myshopping.feature.settings.ui.model.SettingsState
+import ru.sokolovromann.myshopping.feature.settings.ui.model.UiUserPreferences
 
 class SettingsStateMapper @Inject constructor(
     private val general: UiGeneralPreferencesMapper,
@@ -16,15 +17,19 @@ class SettingsStateMapper @Inject constructor(
 
     fun createState(preferences: UserPreferences) = SettingsState(
         isProgress = false,
-        generalPreferences = general.toPreferences(preferences.general),
-        cartsPreferences = carts.toPreferences(preferences.carts),
-        productPreferences = products.toPreferences(preferences.products),
-        productsWidgetPreferences = productsWidget.toPreferences(preferences.productsWidget),
-        addEditProductPreferences = addEditProduct.toPreferences(
-            preferences.addEditProduct,
-            preferences.general.moneyFormattingMode
-        ),
-        suggestionsPreferences = suggestions.toPreferences(preferences.suggestions),
-        backupPreferences = backup.toPreferences(preferences.backup)
+        userPreferences = listOf(
+            UiUserPreferences.General(general.toPreferences(preferences.general)),
+            UiUserPreferences.Carts(carts.toPreferences(preferences.carts)),
+            UiUserPreferences.Products(products.toPreferences(preferences.products)),
+            UiUserPreferences.AddEditProduct(
+                addEditProduct.toPreferences(
+                    preferences.addEditProduct,
+                    preferences.general.moneyFormattingMode
+                )
+            ),
+            UiUserPreferences.Suggestions(suggestions.toPreferences(preferences.suggestions),),
+            UiUserPreferences.ProductsWidget(productsWidget.toPreferences(preferences.productsWidget),),
+            UiUserPreferences.Backup(backup.toPreferences(preferences.backup))
+        )
     )
 }

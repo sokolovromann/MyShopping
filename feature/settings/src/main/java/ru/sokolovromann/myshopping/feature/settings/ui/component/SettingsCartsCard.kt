@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import ru.sokolovromann.myshopping.core.domain.model.AfterAddingCart
 import ru.sokolovromann.myshopping.core.domain.model.AfterArchivingCart
@@ -23,10 +24,11 @@ import ru.sokolovromann.myshopping.feature.settings.ui.model.UiPreference
 
 @Composable
 fun SettingsCartsCard(
+    modifier: Modifier,
     onAction: (CartsSettingsAction) -> Unit,
     preferences: UiCartsPreferences
 ) {
-    SettingsCard(stringResource(R.string.settings_text_carts)) {
+    SettingsCard(modifier, stringResource(R.string.settings_text_carts)) {
         AfterAddingItem(preferences.afterAdding) {
             val action = CartsSettingsAction.OnAfterAddingSelected(it)
             onAction(action)
