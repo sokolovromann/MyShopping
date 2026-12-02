@@ -143,10 +143,11 @@ fun GridHeader(
     Text(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp, bottom = 4.dp)
+            .padding(all = 16.dp)
             .then(modifier),
         text = text,
-        style = MaterialTheme.typography.titleLarge
+        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.labelLarge
     )
 }
 
