@@ -22,6 +22,7 @@ import ru.sokolovromann.myshopping.core.navigation.Screen
 import ru.sokolovromann.myshopping.core.ui.theme.MyShoppingTheme
 import androidx.compose.runtime.collectAsState
 import ru.sokolovromann.myshopping.feature.about.AboutScreen
+import ru.sokolovromann.myshopping.feature.carts.ui.component.ArchiveScreen
 import ru.sokolovromann.myshopping.feature.carts.component.PurchasesScreen
 import ru.sokolovromann.myshopping.feature.dictionary.ui.component.AddEditSuggestionScreen
 import ru.sokolovromann.myshopping.feature.dictionary.ui.component.SuggestionsScreen
@@ -63,7 +64,7 @@ class MainActivity : ComponentActivity() {
                     startDestination = Screen.Purchases
                 ) {
                     composable<Screen.Purchases> { PurchasesScreen() }
-                    composable<Screen.Archive> { TextScreen("Archive Screen") }
+                    composable<Screen.Archive> { ArchiveScreen() }
                     composable<Screen.Trash> { TextScreen("Trash Screen") }
                     composable<Screen.Suggestions> { SuggestionsScreen() }
                     composable<Screen.AddEditSuggestion> { AddEditSuggestionScreen() }
