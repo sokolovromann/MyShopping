@@ -1,4 +1,4 @@
-package ru.sokolovromann.myshopping.feature.carts.component
+package ru.sokolovromann.myshopping.feature.carts.ui.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,8 +12,8 @@ import ru.sokolovromann.myshopping.core.ui.component.SimpleScaffold
 import ru.sokolovromann.myshopping.core.ui.component.isCloseableNavigationDrawer
 import ru.sokolovromann.myshopping.core.ui.component.rememberDefaultDrawerState
 import ru.sokolovromann.myshopping.core.ui.model.NavigationItem
-import ru.sokolovromann.myshopping.feature.carts.model.PurchasesState
-import ru.sokolovromann.myshopping.feature.carts.viewmodel.PurchasesViewModel
+import ru.sokolovromann.myshopping.feature.carts.ui.model.PurchasesState
+import ru.sokolovromann.myshopping.feature.carts.ui.viewmodel.PurchasesViewModel
 
 @Composable
 fun PurchasesScreen(purchasesViewModel: PurchasesViewModel = hiltViewModel()) {

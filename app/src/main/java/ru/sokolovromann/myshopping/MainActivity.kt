@@ -23,7 +23,7 @@ import ru.sokolovromann.myshopping.core.ui.theme.MyShoppingTheme
 import androidx.compose.runtime.collectAsState
 import ru.sokolovromann.myshopping.feature.about.AboutScreen
 import ru.sokolovromann.myshopping.feature.carts.ui.component.ArchiveScreen
-import ru.sokolovromann.myshopping.feature.carts.component.PurchasesScreen
+import ru.sokolovromann.myshopping.feature.carts.ui.component.PurchasesScreen
 import ru.sokolovromann.myshopping.feature.dictionary.ui.component.AddEditSuggestionScreen
 import ru.sokolovromann.myshopping.feature.dictionary.ui.component.SuggestionsScreen
 import ru.sokolovromann.myshopping.feature.settings.ui.component.SettingsScreen

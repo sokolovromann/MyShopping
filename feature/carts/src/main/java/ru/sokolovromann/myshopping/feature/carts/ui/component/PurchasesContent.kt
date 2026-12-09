@@ -1,4 +1,4 @@
-package ru.sokolovromann.myshopping.feature.carts.component
+package ru.sokolovromann.myshopping.feature.carts.ui.component
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,15 +14,14 @@ import androidx.compose.ui.unit.dp
 import ru.sokolovromann.myshopping.core.domain.model.PurchasesStatus
 import ru.sokolovromann.myshopping.core.domain.model.UID
 import ru.sokolovromann.myshopping.core.ui.component.BottomGridSpacer
-import ru.sokolovromann.myshopping.core.ui.component.GridBar
 import ru.sokolovromann.myshopping.core.ui.component.GridSelectableItem
 import ru.sokolovromann.myshopping.core.ui.component.LoadingContent
 import ru.sokolovromann.myshopping.core.ui.component.NotFoundContent
 import ru.sokolovromann.myshopping.core.ui.component.SimpleVerticalGrid
 import ru.sokolovromann.myshopping.core.ui.model.UiText
 import ru.sokolovromann.myshopping.feature.carts.R
-import ru.sokolovromann.myshopping.feature.carts.model.CartItem
-import ru.sokolovromann.myshopping.feature.carts.model.PurchasesState
+import ru.sokolovromann.myshopping.feature.carts.ui.model.CartItem
+import ru.sokolovromann.myshopping.feature.carts.ui.model.PurchasesState
 
 @Composable
 fun PurchasesContent(

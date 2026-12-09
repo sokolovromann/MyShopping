@@ -1,4 +1,4 @@
-package ru.sokolovromann.myshopping.feature.carts.model
+package ru.sokolovromann.myshopping.feature.carts.ui.model
 
 import androidx.compose.runtime.Immutable
 import ru.sokolovromann.myshopping.core.domain.model.PurchaseStatus

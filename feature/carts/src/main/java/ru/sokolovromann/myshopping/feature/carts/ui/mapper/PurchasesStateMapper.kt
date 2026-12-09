@@ -1,4 +1,4 @@
-package ru.sokolovromann.myshopping.feature.carts.mapper
+package ru.sokolovromann.myshopping.feature.carts.ui.mapper
 
 import jakarta.inject.Inject
 import ru.sokolovromann.myshopping.core.domain.model.CartTotal
@@ -14,11 +14,11 @@ import ru.sokolovromann.myshopping.core.domain.model.UID
 import ru.sokolovromann.myshopping.core.domain.utils.MoneyUtils
 import ru.sokolovromann.myshopping.core.ui.model.UiText
 import ru.sokolovromann.myshopping.feature.carts.R
-import ru.sokolovromann.myshopping.feature.carts.model.CartItem
-import ru.sokolovromann.myshopping.feature.carts.model.ProductItem
-import ru.sokolovromann.myshopping.feature.carts.model.PurchasesState
+import ru.sokolovromann.myshopping.feature.carts.ui.model.CartItem
+import ru.sokolovromann.myshopping.feature.carts.ui.model.ProductItem
+import ru.sokolovromann.myshopping.feature.carts.ui.model.PurchasesState
 
-class PurchasesMapper @Inject constructor() {
+class PurchasesStateMapper @Inject constructor() {
 
     fun createPurchasesState(
         purchases: Purchases,

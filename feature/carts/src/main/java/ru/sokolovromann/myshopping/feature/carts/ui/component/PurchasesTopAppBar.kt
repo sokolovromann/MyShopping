@@ -1,4 +1,4 @@
-package ru.sokolovromann.myshopping.feature.carts.component
+package ru.sokolovromann.myshopping.feature.carts.ui.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource

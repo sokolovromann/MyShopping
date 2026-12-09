@@ -1,4 +1,4 @@
-package ru.sokolovromann.myshopping.feature.carts.viewmodel
+package ru.sokolovromann.myshopping.feature.carts.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -19,15 +19,15 @@ import ru.sokolovromann.myshopping.core.domain.usecase.ObservePurchasesUseCase
 import ru.sokolovromann.myshopping.core.navigation.Navigator
 import ru.sokolovromann.myshopping.core.navigation.Screen
 import ru.sokolovromann.myshopping.core.ui.model.NavigationItem
-import ru.sokolovromann.myshopping.feature.carts.mapper.PurchasesMapper
-import ru.sokolovromann.myshopping.feature.carts.model.PurchasesState
+import ru.sokolovromann.myshopping.feature.carts.ui.mapper.PurchasesStateMapper
+import ru.sokolovromann.myshopping.feature.carts.ui.model.PurchasesState
 
 @HiltViewModel
 class PurchasesViewModel @Inject constructor(
     private val observePurchasesUseCase: ObservePurchasesUseCase,
     private val observeGeneralPreferencesUseCase: ObserveGeneralPreferencesUseCase,
     private val observeCartsPreferencesUseCase: ObserveCartsPreferencesUseCase,
-    private val purchasesMapper: PurchasesMapper,
+    private val purchasesStateMapper: PurchasesStateMapper,
     private val navigator: Navigator,
     @MainDispatcher private val mainDispatcher: CoroutineDispatcher
 ) : ViewModel() {
@@ -83,7 +83,7 @@ class PurchasesViewModel @Inject constructor(
             flow3 = observeGeneralPreferencesUseCase(),
             transform = { purchases, cartsPreferences, generalPreferences ->
                 withContext(mainDispatcher) {
-                    purchasesMapper.createPurchasesState(
+                    purchasesStateMapper.createPurchasesState(
                         purchases,
                         cartsPreferences,
                         generalPreferences
