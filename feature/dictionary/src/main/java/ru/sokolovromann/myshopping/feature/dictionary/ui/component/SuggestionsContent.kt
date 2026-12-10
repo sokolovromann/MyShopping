@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,11 +70,16 @@ fun SuggestionsContent(
                         content = { SuggestionItemContent(item) }
                     )
                 } else {
-                    SelectableGridItem(
-                        modifier = itemModifier,
-                        isSelected = isSelected,
-                        content = { SuggestionItemContent(item) }
-                    )
+                    Column {
+                        SelectableGridItem(
+                            modifier = itemModifier,
+                            isSelected = isSelected,
+                            content = { SuggestionItemContent(item) }
+                        )
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        )
+                    }
                 }
             }
         }
