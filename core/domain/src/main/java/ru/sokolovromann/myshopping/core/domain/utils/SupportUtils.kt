@@ -6,7 +6,7 @@ import ru.sokolovromann.myshopping.core.domain.model.FilteredFabricsByType
 import ru.sokolovromann.myshopping.core.domain.model.SuggestionWithFabrics
 import ru.sokolovromann.myshopping.core.domain.model.Support
 
-object SupportUtils {
+internal object SupportUtils {
 
     fun createSupport(suggestionWithFabrics: SuggestionWithFabrics): Support {
         val suggestion = suggestionWithFabrics.suggestion

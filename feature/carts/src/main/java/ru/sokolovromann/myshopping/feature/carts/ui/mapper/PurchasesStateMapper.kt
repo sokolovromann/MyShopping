@@ -11,7 +11,7 @@ import ru.sokolovromann.myshopping.core.domain.model.Purchase
 import ru.sokolovromann.myshopping.core.domain.model.PurchaseTotal
 import ru.sokolovromann.myshopping.core.domain.model.Purchases
 import ru.sokolovromann.myshopping.core.domain.model.UID
-import ru.sokolovromann.myshopping.core.domain.utils.MoneyUtils
+import ru.sokolovromann.myshopping.core.ui.utils.MoneyFormatter
 import ru.sokolovromann.myshopping.core.ui.model.UiText
 import ru.sokolovromann.myshopping.feature.carts.R
 import ru.sokolovromann.myshopping.feature.carts.ui.model.CartItem
@@ -66,7 +66,7 @@ class PurchasesStateMapper @Inject constructor() {
         when (cartTotal?.filterByStatus) {
             FilterProductsByStatus.All -> UiText.FromResourcesWithArgs(
                 R.string.carts_text_total_all_args,
-                MoneyUtils.format(
+                MoneyFormatter.formatAsString(
                     cartTotal.money,
                     generalPreferences.currency,
                     generalPreferences.moneyFormattingMode
@@ -74,7 +74,7 @@ class PurchasesStateMapper @Inject constructor() {
             )
             FilterProductsByStatus.Completed -> UiText.FromResourcesWithArgs(
                 R.string.carts_text_total_completed_args,
-                MoneyUtils.format(
+                MoneyFormatter.formatAsString(
                     cartTotal.money,
                     generalPreferences.currency,
                     generalPreferences.moneyFormattingMode
@@ -82,7 +82,7 @@ class PurchasesStateMapper @Inject constructor() {
             )
             FilterProductsByStatus.Active -> UiText.FromResourcesWithArgs(
                 R.string.carts_text_total_active_args,
-                MoneyUtils.format(
+                MoneyFormatter.formatAsString(
                     cartTotal.money,
                     generalPreferences.currency,
                     generalPreferences.moneyFormattingMode

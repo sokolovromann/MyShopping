@@ -31,6 +31,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core:domain"))
     api(libs.activity.compose)
     api(libs.compose.ui)
     api(libs.compose.ui.preview)

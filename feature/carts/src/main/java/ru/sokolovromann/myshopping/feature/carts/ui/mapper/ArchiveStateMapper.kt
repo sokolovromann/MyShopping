@@ -8,15 +8,14 @@ import ru.sokolovromann.myshopping.core.domain.model.CartsView
 import ru.sokolovromann.myshopping.core.domain.model.FilterProductsByStatus
 import ru.sokolovromann.myshopping.core.domain.model.GeneralPreferences
 import ru.sokolovromann.myshopping.core.domain.model.UID
-import ru.sokolovromann.myshopping.core.domain.utils.MoneyUtils
-import ru.sokolovromann.myshopping.core.domain.utils.QuantityUtils
+import ru.sokolovromann.myshopping.core.ui.utils.MoneyFormatter
+import ru.sokolovromann.myshopping.core.ui.utils.QuantityFormatter
 import ru.sokolovromann.myshopping.core.ui.model.UiText
 import ru.sokolovromann.myshopping.feature.carts.R
 import ru.sokolovromann.myshopping.feature.carts.domain.model.CartWithFilteredProducts
 import ru.sokolovromann.myshopping.feature.carts.domain.model.FilteredProductsByPriority
 import ru.sokolovromann.myshopping.feature.carts.domain.model.ProductsTotal
 import ru.sokolovromann.myshopping.feature.carts.domain.model.Purchases
-import ru.sokolovromann.myshopping.feature.carts.domain.model.PurchasesStatus
 import ru.sokolovromann.myshopping.feature.carts.ui.model.ArchivePeriod
 import ru.sokolovromann.myshopping.feature.carts.ui.model.ArchiveState
 import ru.sokolovromann.myshopping.feature.carts.ui.model.UiArchivedCart
@@ -86,12 +85,12 @@ class ArchiveStateMapper @Inject constructor() {
                         text.append(product.name)
                         product.quantity?.let {
                             text.append("•")
-                            text.append(QuantityUtils.format(it))
+                            text.append(QuantityFormatter.formatAsString(it))
                         }
                         product.cost?.let {
                             text.append("•")
 
-                            val money = MoneyUtils.format(
+                            val money = MoneyFormatter.formatAsString(
                                 it,
                                 generalPreferences.currency,
                                 generalPreferences.moneyFormattingMode
@@ -112,7 +111,7 @@ class ArchiveStateMapper @Inject constructor() {
         when (cartTotal?.filterByStatus) {
             FilterProductsByStatus.All -> UiText.FromResourcesWithArgs(
                 R.string.carts_text_total_all_args,
-                MoneyUtils.format(
+                MoneyFormatter.formatAsString(
                     cartTotal.money,
                     generalPreferences.currency,
                     generalPreferences.moneyFormattingMode
@@ -120,7 +119,7 @@ class ArchiveStateMapper @Inject constructor() {
             )
             FilterProductsByStatus.Completed -> UiText.FromResourcesWithArgs(
                 R.string.carts_text_total_completed_args,
-                MoneyUtils.format(
+                MoneyFormatter.formatAsString(
                     cartTotal.money,
                     generalPreferences.currency,
                     generalPreferences.moneyFormattingMode
@@ -128,7 +127,7 @@ class ArchiveStateMapper @Inject constructor() {
             )
             FilterProductsByStatus.Active -> UiText.FromResourcesWithArgs(
                 R.string.carts_text_total_active_args,
-                MoneyUtils.format(
+                MoneyFormatter.formatAsString(
                     cartTotal.money,
                     generalPreferences.currency,
                     generalPreferences.moneyFormattingMode

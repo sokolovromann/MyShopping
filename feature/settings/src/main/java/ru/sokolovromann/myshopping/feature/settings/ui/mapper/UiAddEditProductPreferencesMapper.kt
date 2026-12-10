@@ -7,7 +7,7 @@ import ru.sokolovromann.myshopping.core.domain.model.AfterEditingProduct
 import ru.sokolovromann.myshopping.core.domain.model.AfterTappingByProductEnter
 import ru.sokolovromann.myshopping.core.domain.model.MoneyFormattingMode
 import ru.sokolovromann.myshopping.core.domain.model.Tax
-import ru.sokolovromann.myshopping.core.domain.utils.MoneyUtils
+import ru.sokolovromann.myshopping.core.ui.utils.MoneyFormatter
 import ru.sokolovromann.myshopping.core.ui.extension.toUiText
 import ru.sokolovromann.myshopping.core.ui.model.UiText
 import ru.sokolovromann.myshopping.feature.settings.R
@@ -53,11 +53,11 @@ class UiAddEditProductPreferencesMapper @Inject constructor() {
             }
         )
         val tax = UiPreference(
-            selected = MoneyUtils.formatToPlainString(
+            selected = MoneyFormatter.formatAsTextFieldValue(
                 bigDecimal = preferences.tax?.value ?: BigDecimal.ZERO,
                 formattingMode = formattingMode
-            ),
-            text = MoneyUtils.format(
+            ).text,
+            text = MoneyFormatter.formatAsString(
                 tax = preferences.tax ?: Tax(BigDecimal.ZERO),
                 formattingMode = formattingMode
             ).toUiText()

@@ -1,4 +1,4 @@
-package ru.sokolovromann.myshopping.core.domain.utils
+package ru.sokolovromann.myshopping.core.ui.utils
 
 import ru.sokolovromann.myshopping.core.domain.model.Currency
 import ru.sokolovromann.myshopping.core.domain.model.DiscountMeasurementUnit
@@ -9,9 +9,9 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormat
 
-object MoneyUtils {
+object MoneyFormatter {
 
-    fun format(
+    fun formatAsString(
         bigDecimal: BigDecimal,
         currency: Currency,
         formattingMode: MoneyFormattingMode
@@ -23,7 +23,7 @@ object MoneyUtils {
         }
     }
 
-    fun format(
+    fun formatAsString(
         discount: ProductDiscount,
         currency: Currency,
         formattingMode: MoneyFormattingMode
@@ -38,7 +38,7 @@ object MoneyUtils {
         }
     }
 
-    fun format(
+    fun formatAsString(
         tax: Tax,
         formattingMode: MoneyFormattingMode
     ): String {
@@ -46,23 +46,13 @@ object MoneyUtils {
         return "$formatted %"
     }
 
-    fun formatToPlainString(
+    fun formatAsTextFieldValue(
         bigDecimal: BigDecimal,
         formattingMode: MoneyFormattingMode
-    ): String {
-        val spaceChar = Char(code = 32)
-        val periodChar = Char(code = 46)
-        val noText = ""
-        val decimalFormat = createDefaultDecimalFormat(formattingMode).apply {
-            decimalFormatSymbols = decimalFormatSymbols.apply {
-                groupingSeparator = spaceChar
-                decimalSeparator = periodChar
-                naN = noText
-            }
-        }
-        return decimalFormat.format(bigDecimal)
-            .replace(spaceChar.toString(), noText)
-    }
+    ) = BigDecimalFormatter.formatAsTextFieldValue(
+        bigDecimal,
+        createDefaultDecimalFormat(formattingMode)
+    )
 
     private fun createDefaultDecimalFormat(
         formattingMode: MoneyFormattingMode
