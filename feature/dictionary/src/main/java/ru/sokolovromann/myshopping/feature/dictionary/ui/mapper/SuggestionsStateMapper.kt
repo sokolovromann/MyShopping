@@ -5,14 +5,13 @@ import ru.sokolovromann.myshopping.core.domain.model.SuggestionsView
 import ru.sokolovromann.myshopping.core.domain.model.UID
 import ru.sokolovromann.myshopping.core.ui.extension.toUiText
 import ru.sokolovromann.myshopping.core.ui.model.UiText
+import ru.sokolovromann.myshopping.core.ui.model.UiTextBuilder
 import ru.sokolovromann.myshopping.feature.dictionary.R
 import ru.sokolovromann.myshopping.feature.dictionary.domain.model.Dictionary
 import ru.sokolovromann.myshopping.feature.dictionary.ui.model.SuggestionsState
 import ru.sokolovromann.myshopping.feature.dictionary.ui.model.UiSuggestion
 
-class SuggestionsStateMapper @Inject constructor(
-    private val fabricsMapper: FabricsMapper
-) {
+class SuggestionsStateMapper @Inject constructor() {
 
     fun toSuggestionsState(dictionary: Dictionary) = SuggestionsState(
         isProgress = false,
@@ -28,66 +27,43 @@ class SuggestionsStateMapper @Inject constructor(
     private fun createSuggestion(
         dictionary: Dictionary
     ) = dictionary.suggestionsWithFabrics.map { (suggestion, fabrics) ->
-        val fabricsStrings = mutableMapOf<UiText, String>()
-        val prefix = ": "
+        val fabricsStrings = mutableListOf<UiText>()
         if (fabrics.quantities.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_quantities)] =
-                fabrics.quantities.joinToString(prefix = prefix) {
-                    fabricsMapper.quantityToString(it)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_quantities))
         }
         if (fabrics.unitPrices.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_unit_price)] =
-                fabrics.unitPrices.joinToString(prefix = prefix) {
-                    fabricsMapper.unitPricesToString(it, dictionary.generalPreferences)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_unit_price))
         }
         if (fabrics.discounts.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_discounts)] =
-                fabrics.discounts.joinToString(prefix = prefix) {
-                    fabricsMapper.discountToString(it, dictionary.generalPreferences)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_discounts))
         }
         if (fabrics.taxes.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_taxes)] =
-                fabrics.taxes.joinToString(prefix = prefix) {
-                    fabricsMapper.taxRateToString(it, dictionary.generalPreferences)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_taxes))
         }
         if (fabrics.costs.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_costs)] =
-                fabrics.costs.joinToString(prefix = prefix) {
-                    fabricsMapper.costToString(it, dictionary.generalPreferences)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_costs))
         }
         if (fabrics.manufacturers.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_manufacturers)] =
-                fabrics.manufacturers.joinToString(prefix = prefix) {
-                    fabricsMapper.manufacturerToString(it)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_manufacturers))
         }
         if (fabrics.brands.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_brands)] =
-                fabrics.brands.joinToString(prefix = prefix) {
-                    fabricsMapper.brandToString(it)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_brands))
         }
         if (fabrics.sizes.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_sizes)] =
-                fabrics.sizes.joinToString(prefix = prefix) {
-                    fabricsMapper.sizeToString(it)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_sizes))
         }
         if (fabrics.colors.isNotEmpty()) {
-            fabricsStrings[UiText.FromResources(R.string.dictionary_item_colors)] =
-                fabrics.colors.joinToString(prefix = prefix) {
-                    fabricsMapper.colorToString(it)
-                }
+            fabricsStrings.add(UiText.FromResources(R.string.dictionary_item_colors))
+        }
+        val builder: UiTextBuilder = if (fabricsStrings.isEmpty()) {
+            UiTextBuilder().apply { append(UiText.FromResources(R.string.suggestions_items_no_details)) }
+        } else {
+            UiTextBuilder(separator = ", ").apply { appendAll(fabricsStrings) }
         }
         UiSuggestion(
             uid = suggestion.uid,
             name = suggestion.name.toUiText(),
-            fabrics = fabricsStrings
+            data = builder
         )
     }
 

@@ -15,7 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.sokolovromann.myshopping.core.domain.model.UID
 import ru.sokolovromann.myshopping.core.ui.component.LoadingContent
@@ -96,20 +95,10 @@ private fun SuggestionItemContent(
             style = MaterialTheme.typography.titleMedium
         )
         Spacer(Modifier.size(4.dp))
-        if (item.fabrics.isEmpty()) {
-            Text(
-                text = stringResource(R.string.suggestions_items_no_details),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium
-            )
-        } else {
-            item.fabrics.forEach {
-                Text(
-                    text = "${it.key.asCompose()}${it.value}",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            }
-        }
+        Text(
+            text = item.data.asCompose(),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium
+        )
     }
 }
