@@ -67,20 +67,18 @@ fun SuggestionsScreenImpl(
             topBar = {
                 SuggestionsTopAppBar(
                     onNavigationIconClick = { openDrawer() },
+                    sortSuggestions = suggestionsState.sort,
+                    onSortSuggestionsSelected = onSortSuggestionsSelected,
+                    suggestionsView = suggestionsState.view,
+                    onSuggestionsViewSelected = onSuggestionsViewSelected,
                     onDeleteSuggestionsClick = onDeleteSuggestionsClick,
                     onSelectAllSuggestionsClick = onSelectAllSuggestionsClick,
                     onDeselectAllSuggestionsClick = onDeselectAllSuggestionsClick,
                     itemsSelected = suggestionsState.selected
                 )
             },
-            bottomBar = {
-                SuggestionsBottomAppBar(
-                    sortSuggestions = suggestionsState.sort,
-                    onSortSuggestionsSelected = onSortSuggestionsSelected,
-                    suggestionsView = suggestionsState.view,
-                    onSuggestionsViewSelected = onSuggestionsViewSelected,
-                    onAddSuggestionClick = onAddSuggestionClick
-                )
+            floatingActionButton = {
+                SuggestionsFab { onAddSuggestionClick() }
             },
             onBackClick = {
                 if (isCloseableNavigationDrawer && drawerState.isOpen) {

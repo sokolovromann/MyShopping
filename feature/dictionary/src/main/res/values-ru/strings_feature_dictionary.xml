@@ -7,4 +7,7 @@
     <string name="suggestions_text_sort_by_popularity">Популярность</string>
     <string name="suggestions_text_sort_by_ascending">По возрастанию</string>
     <string name="suggestions_text_sort_by_descending">По убыванию</string>
+    <string name="suggestions_text_view">Вид</string>
+    <string name="suggestions_text_view_grid">Сетка</string>
+    <string name="suggestions_text_view_list">Список</string>
 </resources>

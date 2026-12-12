@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -14,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import ru.sokolovromann.myshopping.core.ui.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NavigationTopAppBar(
     header: String,
@@ -35,7 +33,6 @@ fun NavigationTopAppBar(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SelectedTopAppBar(
     count: Int,
@@ -56,7 +53,6 @@ fun SelectedTopAppBar(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditTopAppBar(
     onCancelClick: () -> Unit,

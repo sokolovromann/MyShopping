@@ -23,4 +23,7 @@
     <string name="suggestions_text_sort_by_popularity">Popularity</string>
     <string name="suggestions_text_sort_by_ascending">By ascending</string>
     <string name="suggestions_text_sort_by_descending">By descending</string>
+    <string name="suggestions_text_view">View</string>
+    <string name="suggestions_text_view_grid">Grid</string>
+    <string name="suggestions_text_view_list">List</string>
 </resources>
