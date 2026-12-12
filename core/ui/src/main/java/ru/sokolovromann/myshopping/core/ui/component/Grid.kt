@@ -175,7 +175,7 @@ fun SelectableGridItem(
         targetValue = if (isSelected) {
             MaterialTheme.colorScheme.primaryContainer
         } else {
-            MaterialTheme.colorScheme.surface
+            MaterialTheme.colorScheme.surfaceContainerLow
         },
         label = "CardBackgroundAnimation"
     )

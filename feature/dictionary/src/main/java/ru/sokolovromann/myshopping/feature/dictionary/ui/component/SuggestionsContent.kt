@@ -1,5 +1,6 @@
 package ru.sokolovromann.myshopping.feature.dictionary.ui.component
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -76,7 +77,9 @@ fun SuggestionsContent(
                             content = { SuggestionItemContent(item) }
                         )
                         HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp)
+                            modifier = Modifier
+                                .background(color = MaterialTheme.colorScheme.surfaceContainerLow)
+                                .padding(horizontal = 16.dp)
                         )
                     }
                 }
