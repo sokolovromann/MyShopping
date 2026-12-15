@@ -20,6 +20,9 @@ interface CartsDao {
     @Query("SELECT * FROM api42_carts WHERE uid = :uid")
     fun observeCartWithProducts(uid: String): Flow<CartWithProductsEntity?>
 
+    @Query("SELECT * FROM api42_carts WHERE uid IN(:uids)")
+    fun getCarts(uids: List<String>): List<CartEntity>
+
     @Query("SELECT * FROM api42_carts WHERE uid = :uid")
     fun getCart(uid: String): CartEntity?
 

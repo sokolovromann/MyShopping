@@ -34,6 +34,13 @@ class CartsRepositoryImpl @Inject constructor(
             cartWithProductsEntity?.let { cartsWithProductsMapper.toModel(it) }
         }.flowOn(ioDispatcher)
 
+    override suspend fun getCarts(uids: Collection<UID>): Collection<Cart> =
+        withContext(ioDispatcher) {
+            val uidsStrings = cartsMapper.toUidsStrings(uids)
+            val entities = cartsDao.getCarts(uidsStrings)
+            cartsMapper.toModels(entities)
+        }
+
     override suspend fun getCart(uid: UID): Cart? =
         withContext(ioDispatcher) {
             cartsDao.getCart(uid.value)?.let {
