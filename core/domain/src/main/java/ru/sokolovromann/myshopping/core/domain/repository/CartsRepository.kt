@@ -13,6 +13,8 @@ interface CartsRepository {
 
     fun observeCartWithProducts(uid: UID): Flow<CartWithProducts?>
 
+    suspend fun getCarts(uids: Collection<UID>): Collection<Cart>
+
     suspend fun getCart(uid: UID): Cart?
 
     suspend fun getCurrentCartPosition(): Position?
