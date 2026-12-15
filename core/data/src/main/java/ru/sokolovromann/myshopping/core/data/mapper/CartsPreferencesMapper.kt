@@ -101,6 +101,22 @@ class CartsPreferencesMapper @Inject constructor() : DataStoreMapper<CartsPrefer
                 to model.deletionFromTrash.toString()
     )
 
+    fun toViewString(view: CartsView) = preferencesOf(
+        LocalDataStoreScheme.Carts.VIEW to view.javaClass.simpleName
+    )
+
+    fun toSortString(sort: SortCarts) = preferencesOf(
+        LocalDataStoreScheme.Carts.SORT to sort.javaClass.simpleName,
+        LocalDataStoreScheme.Carts.SORT_BY_ASCENDING to sort.isByAscending().toString()
+    )
+
+    fun toCalculateTotalString(calculateTotal: CalculateProductsTotal) = preferencesOf(
+        LocalDataStoreScheme.Carts.CALCULATE_PRODUCTS_TOTAL
+                to calculateTotal.javaClass.simpleName,
+        LocalDataStoreScheme.Carts.PRODUCTS_TOTAL_CALCULATING_MODE
+                to calculateTotal.getTotalCalculatingMode().toString()
+    )
+
     private fun toView(view: String?, displayMode: String?): CartsView {
         val productsDisplayMode = EnumUtils.valueOfOrDefault(
             displayMode,

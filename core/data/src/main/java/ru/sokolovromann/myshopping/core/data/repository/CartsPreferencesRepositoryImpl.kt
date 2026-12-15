@@ -12,7 +12,10 @@ import kotlinx.coroutines.withContext
 import ru.sokolovromann.myshopping.core.data.di.CartsPreferencesDataStore
 import ru.sokolovromann.myshopping.core.data.mapper.CartsPreferencesMapper
 import ru.sokolovromann.myshopping.core.domain.di.IoDispatcher
+import ru.sokolovromann.myshopping.core.domain.model.CalculateProductsTotal
 import ru.sokolovromann.myshopping.core.domain.model.CartsPreferences
+import ru.sokolovromann.myshopping.core.domain.model.CartsView
+import ru.sokolovromann.myshopping.core.domain.model.SortCarts
 import ru.sokolovromann.myshopping.core.domain.repository.CartsPreferencesRepository
 
 class CartsPreferencesRepositoryImpl @Inject constructor(
@@ -30,6 +33,30 @@ class CartsPreferencesRepositoryImpl @Inject constructor(
         withContext(ioDispatcher) {
             cartsPreferencesDataStore.edit {
                 val newPreferences = cartsPreferencesMapper.toPreferences(preferences)
+                it.plusAssign(newPreferences)
+            }
+        }
+
+    override suspend fun updateCartsView(view: CartsView): Unit =
+        withContext(ioDispatcher) {
+            cartsPreferencesDataStore.edit {
+                val newPreferences = cartsPreferencesMapper.toViewString(view)
+                it.plusAssign(newPreferences)
+            }
+        }
+
+    override suspend fun updateSortCarts(sort: SortCarts): Unit =
+        withContext(ioDispatcher) {
+            cartsPreferencesDataStore.edit {
+                val newPreferences = cartsPreferencesMapper.toSortString(sort)
+                it.plusAssign(newPreferences)
+            }
+        }
+
+    override suspend fun updateCalculateTotal(calculateTotal: CalculateProductsTotal): Unit =
+        withContext(ioDispatcher) {
+            cartsPreferencesDataStore.edit {
+                val newPreferences = cartsPreferencesMapper.toCalculateTotalString(calculateTotal)
                 it.plusAssign(newPreferences)
             }
         }
