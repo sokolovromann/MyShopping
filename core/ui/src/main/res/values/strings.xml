@@ -2,4 +2,8 @@
 <resources>
     <string name="core_more_menu">More menu</string>
     <string name="core_navigation_menu">Navigation menu</string>
+    <string name="core_delete">Delete</string>
+    <string name="core_cancel">Cancel</string>
+    <string name="core_select_all">Select all</string>
+    <string name="core_search">Search</string>
 </resources>
