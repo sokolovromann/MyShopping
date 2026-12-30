@@ -110,6 +110,11 @@ class CartsPreferencesMapper @Inject constructor() : DataStoreMapper<CartsPrefer
         LocalDataStoreScheme.Carts.SORT_BY_ASCENDING to sort.isByAscending().toString()
     )
 
+    fun toGroupString(group: GroupCartsByStatus) = preferencesOf(
+        LocalDataStoreScheme.Carts.GROUP_BY_STATUS to group.javaClass.simpleName,
+        LocalDataStoreScheme.Carts.DISPLAY_EMPTY to group.isDisplayEmpty().toString()
+    )
+
     fun toCalculateTotalString(calculateTotal: CalculateProductsTotal) = preferencesOf(
         LocalDataStoreScheme.Carts.CALCULATE_PRODUCTS_TOTAL
                 to calculateTotal.javaClass.simpleName,

@@ -15,6 +15,7 @@ import ru.sokolovromann.myshopping.core.domain.di.IoDispatcher
 import ru.sokolovromann.myshopping.core.domain.model.CalculateProductsTotal
 import ru.sokolovromann.myshopping.core.domain.model.CartsPreferences
 import ru.sokolovromann.myshopping.core.domain.model.CartsView
+import ru.sokolovromann.myshopping.core.domain.model.GroupCartsByStatus
 import ru.sokolovromann.myshopping.core.domain.model.SortCarts
 import ru.sokolovromann.myshopping.core.domain.repository.CartsPreferencesRepository
 
@@ -49,6 +50,14 @@ class CartsPreferencesRepositoryImpl @Inject constructor(
         withContext(ioDispatcher) {
             cartsPreferencesDataStore.edit {
                 val newPreferences = cartsPreferencesMapper.toSortString(sort)
+                it.plusAssign(newPreferences)
+            }
+        }
+
+    override suspend fun updateGroupCartsByStatus(group: GroupCartsByStatus): Unit =
+        withContext(ioDispatcher) {
+            cartsPreferencesDataStore.edit {
+                val newPreferences = cartsPreferencesMapper.toGroupString(group)
                 it.plusAssign(newPreferences)
             }
         }
