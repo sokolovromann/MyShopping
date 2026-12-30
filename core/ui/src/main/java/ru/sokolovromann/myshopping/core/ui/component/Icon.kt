@@ -1,6 +1,7 @@
 package ru.sokolovromann.myshopping.core.ui.component
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
@@ -17,6 +18,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import ru.sokolovromann.myshopping.core.ui.R
+
+@Composable
+fun AddIcon(
+    modifier: Modifier = Modifier,
+    tint: Color = LocalContentColor.current
+) {
+    Icon(
+        imageVector = Icons.Default.Add,
+        contentDescription = stringResource(R.string.core_add),
+        modifier = modifier,
+        tint = tint
+    )
+}
 
 @Composable
 fun CancelIcon(
