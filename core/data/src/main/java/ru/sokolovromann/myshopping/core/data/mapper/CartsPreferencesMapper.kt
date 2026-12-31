@@ -102,7 +102,8 @@ class CartsPreferencesMapper @Inject constructor() : DataStoreMapper<CartsPrefer
     )
 
     fun toViewString(view: CartsView) = preferencesOf(
-        LocalDataStoreScheme.Carts.VIEW to view.javaClass.simpleName
+        LocalDataStoreScheme.Carts.VIEW to view.javaClass.simpleName,
+        LocalDataStoreScheme.Carts.PRODUCTS_DISPLAY_MODE to view.getProductsDisplayMode().toString()
     )
 
     fun toSortString(sort: SortCarts) = preferencesOf(
